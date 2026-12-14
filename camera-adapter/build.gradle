@@ -1,0 +1,7 @@
+plugins {
+    id 'java-library'
+}
+dependencies {
+    api project(':camera-domain')
+    implementation project(':camera-protocol')
+}

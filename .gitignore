@@ -1,0 +1,28 @@
+# Gradle
+.gradle/
+**/build/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Lokalna konfiguracja środowiska
+local.properties
+.env
+.env.*
+!.env.example
+
+# Systemowe pliki tymczasowe
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Przechwycenia sieciowe i pliki danych potencjalnie poufne
+*.pcap
+*.pcapng
+*.cap
+wireshark.txt

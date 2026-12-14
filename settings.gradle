@@ -1,0 +1,3 @@
+rootProject.name = 'CameraSystem'
+
+include 'camera-domain', 'camera-protocol', 'camera-adapter', 'camera-application', 'camera-desktop', 'camera-test-support'
