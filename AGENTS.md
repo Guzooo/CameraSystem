@@ -4,160 +4,88 @@ WSKAZÓWKI DLA AGENTÓW
 CEL PROJEKTU
 ============
 
-Tworzymy lokalną aplikację do zarządzania kamerami IP. Pierwszy etap obejmuje backend oraz minimalne UI JavaFX: połączenie z kamerą, podgląd na żywo, listę nagrań dostępnych na kamerze i odtwarzanie nagrania.
+Tworzymy lokalną aplikację do zarządzania kamerą IP. Pierwszy etap obejmuje połączenie z kamerą, podgląd na żywo, przeglądanie listy nagrań dostępnych na kamerze i odtwarzanie nagrania. Docelowe UI desktopowe ma być minimalną aplikacją JavaFX.
 
-USTALONE OGRANICZENIA I KIERUNEK
-=================================
+USTALONY ZAKRES I OGRANICZENIA
+==============================
 
 Użytkownik: jedna osoba, bez systemu kont w pierwszej wersji.
 
-Pierwsze wydanie działa samodzielnie, lokalnie i łączy się bezpośrednio z kamerą.
+Pierwsze wydanie ma działać lokalnie, bez własnego serwera. To nie przesądza, że komunikacja aplikacji z kamerą zawsze odbywa się bezpośrednio w sieci lokalnej: oryginalna aplikacja używa PPCS i może korzystać z trybu LAN, P2P lub relay.
 
-Nie pobieramy ani nie archiwizujemy nagrań w pierwszej wersji.
+Zakres pierwszej wersji: połączenie, podgląd na żywo, stronicowana lista nagrań i odtwarzanie nagrania z kamery.
 
-Repozytorium ma być wielomodułowe, oparte o Gradle i importowalne w IntelliJ IDEA. Budowanie docelowo na Windowsie i Linuksie.
+Aktualnym celem prac nad komunikacją jest proof of concept: aktywnie analizujemy PCAP-y, oś czasu działań w oryginalnej aplikacji i zachowanie rzeczywistej kamery, aby odtworzyć komunikację. Testy na kamerze są dozwolone; kamera jest urządzeniem testowym, a użytkownik może przywrócić jej ustawienia fabryczne w razie problemów. Eksperymentuj metodycznie, rejestruj dokładne żądania i odpowiedzi oraz odróżniaj potwierdzone fakty od hipotez. Przed celowym resetem fabrycznym lub destrukcyjną zmianą konfiguracji nadal uzyskaj zgodę.
 
-Preferuj Java. Kotlin jest dozwolony. Wybór wersji JDK i ostateczny podział modułów wymagają weryfikacji przed utworzeniem szkieletu.
+Nie archiwizujemy nagrań. Polecenie DownloadFile zostało zaobserwowane, ale samo jego istnienie nie rozszerza zakresu aplikacji o pobieranie ani archiwizowanie plików. Nie implementuj tej funkcji bez osobnego uzgodnienia.
 
-W przyszłości możliwe są osobne UI desktopowe i Android oraz serwer. Nie implementuj ich bez osobnego uzgodnienia.
+Bez kont, synchronizacji, własnego serwera, PTZ, analizy obrazu ani innych funkcji spoza uzgodnionego zakresu bez pytania.
 
-Serwer w przyszłości może przechowywać nagrania, analizować strumień i pośredniczyć w dostępie do kamer. Na dziś nie ma wymagań synchronizacji ani uzgodnionego protokołu klient-serwer.
+Projekt jest wielomodułowy i oparty o Gradle; docelowo ma być importowalny w IntelliJ IDEA i budowalny na Windowsie oraz Linuksie. Preferuj Javę; Kotlin jest dozwolony.
 
-Nie zakładaj UDP, FTP, RTSP ani HTTP przed potwierdzeniem w przechwyceniu i na urządzeniu.
+W przyszłości mogą powstać osobne UI desktopowe i Android oraz serwer. Nie implementuj ich bez osobnego uzgodnienia. Nie zakładaj wymagań ani protokołu przyszłego klient-serwera.
 
-ZASADY PRACY
-============
+USTALENIA O IMPLEMENTACJI ORYGINALNEJ APLIKACJI
+================================================
 
-Przed implementacją protokołu analizuj przechwycenia i zapisuj ustalenia, oddzielając obserwacje od hipotez. Nie ujawniaj ani nie kopiuj do dokumentacji sekretów, tokenów, haseł czy prywatnych danych z przechwycenia.
+Analiza statyczna pakietu XAPK tcam 1.1.6 wykazała, że aplikacja korzysta z biblioteki PPCS P2P (opakowanej m.in. przez PPCS_APIs i LuPPCSParseTool). Kod wywołuje funkcje inicjalizacji, wykrywania sieci, łączenia, odczytu, zapisu i zamknięcia sesji. Z analizy wynika ogólny przepływ obejmujący tryby LAN, P2P i relay.
 
-Jeśli brakuje modelu kamery, pełnego przechwycenia albo informacji potrzebnych do odtworzenia ruchu, poproś o nie zamiast zgadywać.
+To są obserwacje z analizy statycznej aplikacji, nie specyfikacja protokołu ani dowód, że można niezależnie odtworzyć połączenie. Implementacja natywna SDK, szczegóły jego inicjalizacji, kodowania, usługi pośredniczące i licencjonowanie nie zostały potwierdzone. Nie zakładaj, że protokół kamery to zwykły JSON po UDP/TCP, ani że aplikacja może działać bez PPCS lub równoważnego mechanizmu. Nie kopiuj bibliotek ani sekretów z XAPK.
 
-Oddziel logikę domenową i interfejsy od JavaFX oraz szczegółów konkretnego protokołu kamery.
+W kodzie aplikacji znaleziono obsługę komend LoginDev, AppointDev, GetDevInfo, GetDevStream, GetDevVideoInfo, OpenVideo, GetTfVideoList, PlaybackFile i DownloadFile. To nazwy i ogólne role wywnioskowane z kodu aplikacji. Szczegóły wartości pól, odpowiedzi i reguł stanów wymagają dalszego potwierdzenia. Kod wskazuje, że podgląd/odtwarzanie i sterowanie korzystają z odrębnych ścieżek odbioru.
 
-Izoluj integrację z kamerą za adapterem lub interfejsem, aby można było testować pozostałą logikę bez urządzenia.
+Ustalenia z analizy statycznej są odrębne od obserwacji w PCAP. Nie wyciągaj z nich wniosków o konkretnych portach, hostach, szyfrowaniu ani ruchu widocznym w danej sesji.
 
-Preferuj małe, testowalne zmiany. Dodawaj testy dla logiki i parsowania protokołu. Nie wymagaj działającej kamery do standardowego zestawu testów.
+PODSUMOWANIE ANALIZY KOMUNIKACJI
+================================
 
-Nie dodawaj kont, synchronizacji, serwera, archiwizacji nagrań, PTZ ani innych funkcji spoza uzgodnionego zakresu bez pytania.
+Analiza statyczna oryginalnej aplikacji wykazała użycie biblioteki PPCS P2P. Aplikacja korzysta z osobnych ścieżek komunikacji sterującej i odbioru mediów. Zaobserwowane operacje obejmują logowanie, przypisanie urządzenia, pobranie informacji i profili strumienia, podgląd na żywo, listę nagrań oraz odtwarzanie.
 
-Dane uwierzytelniające przechowuj przez magazyn poświadczeń systemu operacyjnego, jeśli wybrane rozwiązanie to umożliwia. Nigdy nie zapisuj haseł w kodzie, repozytorium, logach ani jawnych plikach konfiguracyjnych.
+Aby rozpocząć komunikację z kamerą w sieci 192.168.100.0/24, klient rozsyła broadcast sieciowy na adres 192.168.100.255. To jest właściwy broadcast dla sieci kamery; nie zastępuj go adresem limited broadcast 255.255.255.255. Przy wysłaniu broadcastu wiąż go z interfejsem sieci kamery, aby nie wyszedł inną trasą. Nie traktuj portu jako części adresu broadcast ani nie zakładaj numeru portu dla broadcastu. Odpowiedź kamery i dalsza komunikacja mogą zawierać informacje o portach; ustalaj je z odebranych pakietów i potwierdzonych obserwacji. Nie myl ramek wysyłanych przez kamerę na broadcast z żądaniem klienta: kierunek i format każdego pakietu muszą wynikać z PCAP lub innego potwierdzonego źródła.
 
-Nie loguj surowych pakietów ani treści zawierających poświadczenia. Traktuj przechwycenia sieciowe jako potencjalnie poufne i nie commituj ich bez wyraźnej zgody.
+W analizie aplikacji znaleziono także operację DownloadFile. Nie należy mylić jej z odtwarzaniem ani traktować jako uzgodnienia funkcji pobierania w naszym zakresie.
+
+Szczegóły protokołu należy opierać na analizie aplikacji, przechwyceniach i testach urządzenia. Nie przenoś do dokumentacji projektu przypadkowych adresów, portów ani szczegółów konkretnego przechwycenia, jeśli nie są potrzebne do implementacji i potwierdzone jako istotne. Nie wyciągaj wniosków o wymaganym transporcie lub topologii z pojedynczego PCAP-u.
+
+Usługa FTP jest dostępna, ale chroniona hasłem. Na razie pomijamy FTP, lecz nie uznajemy tej drogi za odrzuconą. Nie zgaduj ani nie próbuj łamać poświadczeń. Do tematu wróć tylko po uzyskaniu prawidłowych danych dostępowych lub odrębnej decyzji użytkownika.
+
+Użytkownik potwierdził, że hasło komunikacyjne do kamery jest testowe i może być używane do prób PoC; podał je w rozmowie. Nie zapisuj go w repozytorium, dokumentacji, logach ani wynikach analizy. PCAP-y w repozytorium dotyczą tej samej kamery i konfiguracji, do której jest dostęp testowy. Użytkownik zmieni hasło przed podłączeniem kamery do sieci zewnętrznej.
+
+ZASADY PRACY I BEZPIECZEŃSTWO
+=============================
+
+Przed implementacją protokołu oddzielaj obserwacje od hipotez. W ramach uzgodnionego proof of concept wolno przeprowadzać aktywne, kontrolowane próby na rzeczywistej kamerze i instalować potrzebne narzędzia w locie. Jeśli polecenie lub pakiet może zmienić konfigurację, skasować dane albo zresetować urządzenie, najpierw uzyskaj zgodę. Gdy brakuje informacji niezbędnych do bezpiecznej lub miarodajnej próby, zapytaj użytkownika.
+
+Oddziel logikę domenową i interfejsy od JavaFX oraz szczegółów konkretnej integracji. Izoluj integrację z kamerą za adapterem/interfejsem, by resztę logiki dało się testować bez urządzenia.
+
+Preferuj małe, testowalne zmiany. Dodawaj testy logiki i parserów. Standardowe testy nie mogą wymagać działającej kamery.
+
+Przechwycenia i analiza aplikacji zawierają potencjalnie poufne dane. Nigdy nie ujawniaj ani nie kopiuj do kodu, dokumentacji, logów lub konfiguracji haseł, tokenów, identyfikatorów prywatnych ani innych sekretów. Nie commituj PCAP-ów ani surowych danych bez wyraźnej zgody. Nie loguj surowych pakietów ani treści zawierających poświadczenia.
+
+Poświadczenia pobieraj z magazynu systemowego, jeśli wybrane rozwiązanie to umożliwia. Nie zapisuj haseł w kodzie, repozytorium, logach ani jawnych plikach konfiguracyjnych.
 
 Dokumentację projektu pisz po polsku. W plikach .md stosuj zwykły tekst z separatorami złożonymi ze znaków równości, bez składni Markdown, tabel, list Markdown i bloków kodu Markdown.
 
-USTALENIA Z ANALIZY PRZECHWYTENIA
-==================================
+PROPONOWANY PODZIAŁ MODUŁÓW
+===========================
 
-Plik wireshark.txt był tekstowym eksportem strumienia. Nowy plik PCAPdroid_06_gru_09_55_38.pcap jest pełnym przechwyceniem raw IPv4 i zawiera 1962 pakiety.
+camera-domain: modele, błędy i interfejsy niezależne od platformy.
 
-W nowym PCAP-ie nie występuje adres 192.168.100.1. Występuje ruch pomiędzy 10.215.173.1 i 46.205.199.239. Najprawdopodobniej należy wyjaśnić translację VPN/NAT PCAPdroid albo wykonać przechwycenie w sieci lokalnej z widocznym adresem kamery.
+camera-protocol: parsowanie i serializacja protokołu dopiero w zakresie potwierdzonym dowodami; testy z bezpiecznymi, zanonimizowanymi fixture’ami.
 
-Jeden przepływ TCP do portu 443 zawiera tylko próbę połączenia bez danych aplikacyjnych.
+camera-adapter: integracja transportowa i adapter konkretnej kamery. Nie zakładaj z góry TCP, UDP, PPCS ani bezpośredniego połączenia LAN jako kompletnego rozwiązania.
 
-Główny ruch jest UDP:
+camera-application: przypadki użycia i orkiestracja.
 
-    46.205.199.239:21111  ->  10.215.173.1:13029
-    10.215.173.1:13029    ->  46.205.199.239:21111
+camera-desktop: minimalny interfejs JavaFX.
 
-Datagramy z portu 21111 mają własny nagłówek rozpoczynający się od F1 D0. Datagramy zwrotne rozpoczynają się od F1 D1.
+camera-test-support: fake camera i zanonimizowane fixture’y.
 
-W polu po F1 D0 występuje długość dwóch bajtów. Wartość długości plus cztery bajty początkowego nagłówka odpowiada długości datagramu, na przykład F1 D0 04 04 występuje w datagramie długości 1032 bajtów.
+docs: dokumentacja bez przechwyceń i poświadczeń.
 
-Małe datagramy zwrotne mają zwykle długość od 10 do 16 bajtów i wyglądają na potwierdzenia lub komunikaty związane z numeracją.
+WERYFIKACJA
+===========
 
-Duże datagramy zawierają dane binarne. W ich treści występują sekwencje 00 00 00 01 przypominające startowe kody NAL. Kodek i dokładny format składania obrazu nie są jeszcze potwierdzone.
+Po zmianach uruchamiaj odpowiednie testy Gradle. Sprawdzaj możliwość budowania na docelowych systemach, a ograniczenia środowiska jasno opisuj.
 
-W nowym PCAP-ie nie znaleziono tekstowych poleceń JSON LoginDev, AppointDev, GetDevInfo ani GetTfVideoList. Ten plik wygląda na przechwycenie etapu transmisji multimedialnej UDP, a nie etapu logowania i sterowania z poprzedniego pliku.
-
-NOWE USTALENIA Z PCAP Z 05 GRUDNIA
-===================================
-
-Plik PCAPdroid_05_gru_22_12_51.pcap zawiera około 8,25 MB danych i 9943 pakiety. W tym przechwyceniu kamera 192.168.100.1 występuje bezpośrednio.
-
-Główny przepływ lokalny to:
-
-    192.168.100.1:11221  ->  10.215.173.1:14881
-    10.215.173.1:14881  ->  192.168.100.1:11221
-
-Komunikacja sterująca i multimedialna odbywa się przez UDP. Port UDP 11221 jest portem kamery w tym przechwyceniu. Występują także pakiety rozgłoszeniowe na port 32108 i połączenia do zdalnych hostów na port 32100. Ich znaczenie nie jest jeszcze potwierdzone.
-
-W tym przechwyceniu występują JSON-y z poprzednio znalezionymi poleceniami oraz nowe polecenie DownloadFile.
-
-DownloadFile
-    Pobranie pliku wskazanego ścieżką po stronie kamery, z identyfikatorem użytkownika, pozycją początkową i stanem.
-
-Zaobserwowana sesja obejmuje logowanie, przypisanie urządzenia, pobranie profili strumienia, informacji o urządzeniu, ustawień obrazu, otwarcie i zamknięcie podglądu, listę nagrań, odtwarzanie oraz pobieranie pliku.
-
-TEST FTP
-========
-
-Wykonano kontrolę portów TCP 21 i 20 na adresie 192.168.100.1. Połączenia wygasły bez banera FTP. Próba połączenia przez klienta FTP oraz próba dostępu anonimowego również nie otrzymały odpowiedzi.
-
-Nie ma potwierdzenia, że kamera udostępnia FTP. Nie należy zgadywać loginów ani haseł. Dostęp do nagrań wygląda obecnie na realizowany przez DownloadFile i PlaybackFile we własnym protokole UDP.
-
-ZIDENTYFIKOWANE METODY Z WCZEŚNIEJSZEGO PRZECHWYCENIA
-=====================================================
-
-LoginDev
-    Uwierzytelnienie urządzenia.
-
-AppointDev
-    Przypisanie lub rezerwacja urządzenia.
-
-GetDevInfo
-    Informacje o urządzeniu i sieci.
-
-GetDevStream
-    Dostępne profile strumienia.
-
-GetDevVideoInfo
-    Ustawienia obrazu.
-
-OpenVideo
-    Rozpoczęcie lub zakończenie podglądu oraz wybór strumienia.
-
-GetTfVideoList
-    Stronicowana lista nagrań.
-
-PlaybackFile
-    Rozpoczęcie lub zakończenie odtwarzania nagrania.
-
-Nie znaleziono jeszcze potwierdzenia FTP, RTSP ani publicznego REST API.
-
-PROPONOWANA STRUKTURA PROJEKTU
-==============================
-
-CameraSystem/
-    settings.gradle
-    build.gradle
-    camera-domain/
-    camera-protocol/
-    camera-adapter/
-    camera-application/
-    camera-desktop/
-    camera-test-support/
-    docs/
-
-camera-domain zawiera modele, błędy i interfejsy niezależne od platformy.
-
-camera-protocol zawiera parser i serializer binarnych ramek, JSON, numerację oraz potwierdzenia.
-
-camera-adapter zawiera transport TCP/UDP i adapter konkretnej kamery.
-
-camera-application zawiera przypadki użycia: połączenie, live, lista nagrań i playback.
-
-camera-desktop zawiera minimalny interfejs JavaFX.
-
-camera-test-support zawiera fake camera i zanonimizowane fixture’y.
-
-docs zawiera dokumentację bez przechwyceń i poświadczeń.
-
-WERYFIKACJA ZMIAN
-=================
-
-Po zmianach uruchamiaj odpowiednie testy Gradle i sprawdzaj, czy build jest możliwy na docelowych systemach. Jeśli w środowisku brakuje JDK, zależności lub dostępu do kamery, jasno opisz, czego nie udało się zweryfikować.
-
-Nie twierdź, że integracja z kamerą działa bez testu na rzeczywistym urządzeniu.
-
-Nie traktuj samej dostępności portu jako potwierdzenia poprawnej integracji protokołu.
+Nie twierdź, że integracja działa bez testu na rzeczywistym urządzeniu. Sama dostępność portu ani zgodność części obserwacji z kodem aplikacji nie potwierdza poprawnej integracji protokołu.

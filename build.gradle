@@ -17,3 +17,10 @@ subprojects {
         options.encoding = 'UTF-8'
     }
 }
+
+tasks.register('buildAndroidApp', GradleBuild) {
+    group = 'build'
+    description = 'Buduje debug APK aplikacji Android z camera-android-probe.'
+    dir = file('camera-android-probe')
+    tasks = [':app:assembleDebug']
+}

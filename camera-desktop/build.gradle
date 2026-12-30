@@ -1,6 +1,30 @@
 plugins {
-    id 'java-library'
+    id 'application'
+    id 'org.openjfx.javafxplugin' version '0.1.0'
 }
+
 dependencies {
     implementation project(':camera-application')
+    implementation project(':camera-adapter')
+}
+
+javafx {
+    version = '21.0.6'
+    modules = [ 'javafx.controls' ]
+}
+
+application {
+    mainClass = 'pl.camerasystem.desktop.CameraSystemLauncher'
+}
+
+tasks.register('playbackProbe', JavaExec) {
+    group = 'application'
+    description = 'Probe LAN handshake and LoginDev over UDP without printing credentials.'
+    dependsOn tasks.named('compileJava')
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'pl.camerasystem.desktop.PlaybackProbe'
+    workingDir = rootProject.projectDir
+    if (project.hasProperty('probePorts')) {
+        args project.property('probePorts').toString().split(',')
+    }
 }

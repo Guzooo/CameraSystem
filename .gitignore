@@ -8,8 +8,9 @@
 *.iml
 out/
 
-# Lokalna konfiguracja środowiska
+# Lokalna konfiguracja środowiska i poświadczenia kamery
 local.properties
+camera.local.properties
 .env
 .env.*
 !.env.example
