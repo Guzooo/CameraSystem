@@ -1,0 +1,20 @@
+WYNIKI EKSPERYMENTALNEGO ODTWARZANIA PCAP
+========================================
+
+Pliki powstały z PCAP-u dołączonego do projektu. Są to dane pośrednie, a nie poprawnie zdekodowany obraz z kamery.
+
+frame.png
+    Obraz próbny wygenerowany z niekompletnie złożonego strumienia. Jest uszkodzony i nie potwierdza poprawnego dekodowania.
+
+frame2.png
+    Kolejna próba dekodowania tego samego strumienia.
+
+live.h264
+    Próba wydzielenia danych z datagramów F1 D0 przez usunięcie pierwszych siedmiu bajtów nagłówka.
+
+off8.h264
+    Próba wydzielenia danych przez usunięcie pierwszych ośmiu bajtów nagłówka.
+
+Nie ustalono poprawnego formatu numeracji i składania datagramów. FFmpeg zgłaszał błędy dekodowania, w tym brakujące parametry PPS. Nie używać tych plików jako nagrania ani jako fixture testowego.
+
+Pliki zawierają dane pochodzące z prywatnego nagrania kamery. Nie należy ich publikować ani commitować bez zgody właściciela.

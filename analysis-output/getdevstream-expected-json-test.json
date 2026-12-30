@@ -1,0 +1,498 @@
+{
+  "handshake": {
+    "cameraPort": 19921,
+    "phoneUdpPort": 36527,
+    "report": "Discovery F1 41 from 192.168.100.1:19921; phone UDP port 36527. Sent F1 41 confirmation. F1 43=true, F1 42=true. UDP socket retained for the next /tunnel request."
+  },
+  "loginResult0": false,
+  "queries": [
+    [
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 10,
+        "prefix": "f1d10006",
+        "sha256": "b8a754d8b117bebf067f4a4a622358a99fc93b1549ace365c6a09296c4902cc0"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      }
+    ],
+    [
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      }
+    ],
+    [
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      },
+      {
+        "length": 175,
+        "prefix": "f1d000ab",
+        "sha256": "099de3651efcfd9bdb5afb2a9a14d41efc2f000b00ad884b7a558c933e9af125"
+      }
+    ]
+  ],
+  "rawPayloadsPersisted": false,
+  "credentialsPersisted": false
+}

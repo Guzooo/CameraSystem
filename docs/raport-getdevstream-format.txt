@@ -1,0 +1,77 @@
+RAPORT ANALIZY GETDEVSTREAM
+===========================
+
+CEL
+===
+Ustalenie, czy oczekiwany profil strumieni GetDevStream jest widoczny w PCAP-ie, czy może być zakodowany w innym formacie oraz dlaczego nie został odczytany w dotychczasowych testach na żywo.
+
+WYNIK W SKRÓCIE
+================
+W PCAP-ie odpowiedź kamery zawiera dokładnie oczekiwany JSON. Treść JSON-u ma 92 bajty i jest identyczna bajt po bajcie we wszystkich znalezionych odpowiedziach GetDevStream. Występuje wewnątrz ramki F1 D0; zewnętrzne datagramy mają różne długości, ale różnice nie dotyczą treści JSON-u.
+
+W testach na żywo nie odebrano tej treści. Po poprawnym LoginDev (result=0), AppointDev i próbach GetDevStream tunel zwracał głównie powtarzające się ramki 175-bajtowe z odpowiedzią LoginDev. Nie znaleziono w nich JSON-u GetDevStream ani równoważnego profilu. Ponieważ część wcześniejszych prób mogła używać niewłaściwego numeru sekwencyjnego, nie są one ostatecznym testem poprawnie numerowanej komendy. Zatem nie ma podstaw, by uznać, że różnica wynika wyłącznie z innego kodowania odpowiedzi.
+
+DANE Z PCAP
+===========
+W odpowiedziach kamera → telefon znaleziono trzy długości ramek zawierających komendę GetDevStream:
+
+324 bajty: 11 wystąpień
+130 bajtów: 1 wystąpienie
+227 bajtów: 2 wystąpienia
+
+We wszystkich trzech wariantach treść JSON ma 92 bajty i ten sam SHA-256:
+1b7e3fbfe12facd4239226e87617a3326fc85d059c6dab158000bafd7bbd0978
+
+Po sparsowaniu wynik ma pola cmd, mainstream, substream i threestream. Wartości profili to 4K, 2K i 1080P. Różne rozmiary datagramów oznaczają, że rama transportowa/otoczka różni się między odpowiedziami; nie zmienia się zawartość JSON-u. Sam fakt różnych długości pakietów nie oznacza tu innego formatu JSON.
+
+W przechwyceniu ramka 324-bajtowa pojawiła się około 0,46 sekundy po grupie żądań zawierających GetDevStream. Pozostałe odpowiedzi profilowe pojawiły się po późniejszych żądaniach z odstępem około 0,08–0,30 sekundy. Są to odstępy z konkretnego PCAP-u, a nie gwarantowane timeouty protokołu.
+
+Żądania PCAP nie były wyłącznie pojedynczym JSON-em GetDevStream. Ramka 572-bajtowa zawierała sekwencję GetDevStream, GetDevInfo, GetDevVideoInfo, OpenVideo, GetDevInfo, GetDevStream i GetDevVideoInfo. Pole userid w OpenVideo miało w przechwyceniu jedną albo dwie cyfry. W późniejszym teście użyto nowego userid o dwóch cyfrach, a długość złożonej ramki wyniosła 572 bajty. Nie kopiowano historycznej wartości userid.
+
+Istotna obserwacja: bajty d1010000 występują przy LoginDev, d1010001 przy AppointDev, a kolejne wartości, m.in. d1010002, d1010003, d1010006 i d1010009, pojawiają się w kolejnych ramkach niezależnie od komendy JSON zawartej w ramce. Dla przykładu jedna ramka d1010002 zawierała GetDevInfo, GetDevStream, GetDevVideoInfo i OpenVideo. To mocno sugeruje, że końcowe dwa bajty nagłówka są licznikiem/kolejnym numerem ramki, a nie stałym identyfikatorem komendy. Szczegóły reguły inkrementacji wymagają potwierdzenia, ale nie należy wybierać wartości 0006 tylko dlatego, że komenda to GetDevStream.
+
+TESTY NA ŻYWO
+=============
+Wykonano kilka prób z zachowanym socketem UDP od handshake’u. Każda sesja miała stały lokalny port telefonu; po ponownym handshake’u przydzielany był nowy port, co jest oczekiwane dla nowego socketu.
+
+Próby GetDevStream wykonano po heartbeatach, ACK, LoginDev oraz AppointDev. LoginDev zwrócił result=0. Wcześniejsze próby używały nagłówka d1010006 dla GetDevStream oraz ramki zbiorczej opartej na późniejszej sekwencji z PCAP-u. Po porównaniu nagłówków okazało się, że d1010006 może być licznikiem sekwencji, a nie typem GetDevStream; dlatego te próby nie potwierdzają poprawności numeru ramki dla pierwszego żądania po logowaniu. Użyto świeżego userid o dwóch cyfrach przy OpenVideo. Próba z d1010002, pasującym do pierwszej ramki po LoginDev i AppointDev w PCAP-ie, nie została jeszcze wysłana: w chwili ponowienia host nie miał trasy do tabletu.
+
+W odpowiedzi z tunelu pojawiało się do 32 datagramów na pojedyncze żądanie. Dominowały datagramy 175-bajtowe z JSON-em LoginDev result=0; pojawiały się też krótkie ramki ACK oraz ramki AppointDev. Nie zaobserwowano JSON-u GetDevStream o długości 92 bajtów. Status ok=true z endpointu tunelu oznacza jedynie odebranie datagramów, nie potwierdzenie semantycznego powodzenia komendy GetDevStream.
+
+Dane pomiarowe bez surowych payloadów zapisano w:
+analysis-output/getdevstream-repeat-comparison.json
+analysis-output/getdevstream-expected-json-test.json
+analysis-output/getdevstream-full-sequence-test.json
+
+OGRANICZENIA I INTERPRETACJA
+============================
+Wniosek o powtarzanych odpowiedziach LoginDev wynika z interpretacji odebranej ramki 175-bajtowej. Powtarzanie może oznaczać retransmisję, nieobsłużoną kolejkę odpowiedzi albo efekt innego stanu/ścieżki odbioru; nie ustalono jeszcze, który wariant zachodzi.
+
+Dotychczasowe pliki wynikowe live zawierają fingerprinty, długości i część zdekodowanych pól, ale nie kompletne surowe ramki. Dlatego nie można po fakcie sprawdzić każdej live ramki pod kątem alternatywnego kodowania tego profilu. Nie ma jednak pozytywnego dowodu, że któraś z nich zawiera oczekiwane wartości w innym formacie.
+
+Zgodność lokalnego handshake’u, LoginDev result=0 oraz odpowiedzi UDP nie dowodzi odtworzenia całej ścieżki PPCS aplikacji. PCAP pokazuje, że profil jest odpowiedzią ramkowaną, ale same testy UDP nie dowodzą, że wszystkie reguły kanału sterującego i odbioru zostały odtworzone.
+
+ROADMAP
+=======
+
+ETAP 1. POPRAWNE PRZECHWYTYWANIE ODPOWIEDZI
+Dodać w probe tryb diagnostyczny, który po pojedynczym żądaniu przez określony czas odbiera datagramy bez wysyłania kolejnych żądań. Odpowiedzi klasyfikować według źródła, typu ramki, długości i komendy JSON. Nie kończyć odczytu po pierwszych 32 pakietach bez rozróżnienia ramek LoginDev, ACK, AppointDev i GetDevStream. Dane diagnostyczne przechowywać lokalnie, bez poświadczeń; nie commitować surowych odpowiedzi.
+
+ETAP 2. KORELACJA ŻĄDANIA I ODPOWIEDZI
+Dla każdej próby zapisać osobno hash i metadane żądania oraz wszystkie odpowiedzi z okna czasowego, a następnie wyszukać GetDevStream zarówno w JSON-ie bezpośrednim, jak i po rozpakowaniu ramek F1 D0. Odpowiedzi LoginDev nie traktować jako odpowiedzi na GetDevStream.
+
+ETAP 3. ODTWORZENIE KOLEJNOŚCI Z PCAP
+W kontrolowanej sesji wykonać handshake, heartbeat, ACK, LoginDev z numerem 0000, AppointDev z numerem 0001, a następnie pierwszą ramkę sterującą z numerem 0002. Odtworzyć dokładną kolejność i agregację GetDevInfo/GetDevStream/GetDevVideoInfo. Następnie osobno dodać OpenVideo z nowym userid. Każdy etap wykonywać i przechwytywać oddzielnie, aby określić, po którym kroku kamera zwraca profil. Numer 0002 traktować jako hipotezę wynikającą z PCAP-u, nie jako zatwierdzoną specyfikację.
+
+ETAP 4. PORÓWNANIE RAMKI
+Dla ramki odpowiedzi sprawdzać strukturę F1 D0, długość pola JSON, trailer i treść. Sukcesem testu będzie znalezienie 92-bajtowej treści JSON i zgodność dokładnego hasha z wartością z PCAP-u; sama zgodność prefiksu, długości datagramu lub liczby odpowiedzi nie wystarczy.
+
+ETAP 5. POTWIERDZENIE ŚCIEŻKI TRANSPORTOWEJ
+Jeżeli nadal wracają wyłącznie odpowiedzi LoginDev, zebrać PCAP z telefonu i kamery dla dokładnie tej samej sesji. Porównać adresy/porty, źródłowy port socketu, kolejność ramek i ewentualne potwierdzenia po LoginDev. Jeśli format ramek jest poprawny, ale odpowiedź profilu nie przychodzi, dalszą hipotezą do sprawdzenia będzie brak odtworzenia zachowania transportu/kanału PPCS, a nie alternatywne kodowanie JSON-u.
+
+ETAP 6. TESTY REGRESYJNE
+Po uzyskaniu odpowiedzi utworzyć zanonimizowany fixture zawierający wyłącznie bezpieczną ramkę profilu albo samą treść JSON. Dodać test parsera potwierdzający wartości 4K, 2K i 1080P oraz test obsługi różnych otoczek, jeśli zostaną potwierdzone.
+
+ZASADY BEZPIECZEŃSTWA
+=====================
+Nie zapisywać poświadczeń, tokenów, prywatnych identyfikatorów ani surowych danych w repozytorium. Nie archiwizować strumienia wideo. Przed udostępnieniem fixture’ów usuwać identyfikatory sesji i inne dane prywatne. Nie uznawać samego timeoutu, dostępności portu ani odpowiedzi handshake za potwierdzenie poprawnej integracji.
